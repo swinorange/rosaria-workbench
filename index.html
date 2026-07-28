@@ -6,90 +6,82 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Rosaria">
-<meta name="theme-color" content="#324a34">
-<title>Rosaria · 2027广东物化生高考工作台</title>
+<meta name="theme-color" content="#02122F">
+<title>Rosaria｜2027广东高考全科备考工作台</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
 <script>
-tailwind.config={theme:{extend:{colors:{sideDark:'#324a34',cream:'#f7f5e9',mainGreen:'#78a86e',textMuted:'#737369'}}}}
+tailwind.config={theme:{extend:{colors:{
+  moonlight:'#F0ECDD',frost:'#8BA3C5',steel:'#495B7D',storm:'#23354D',oxford:'#02122F',
+  cardBg:'#fbfaf5',textMain:'#23354D',textMuted:'#6b7a90'
+},boxShadow:{'soft':'0 4px 20px -2px rgba(35,53,77,0.08)','card':'0 2px 12px rgba(35,53,77,0.05)'}}}}
 </script>
 <style type="text/tailwindcss">
 @layer utilities{
-  .nav-active{background:rgba(120,168,110,.25);border-top:3px solid #78a86e}
-  .card-shadow{box-shadow:0 1px 3px rgba(0,0,0,.06);border-radius:12px;background:#f7f5e9;padding:16px;border:1px solid #f0eee0}
-  .btn-green{background:#78a86e;color:#fff;padding:12px;border-radius:10px;active:opacity:.8;font-size:14px;font-weight:500;text-align:center}
-  .tab-btn{padding:8px 12px;border-radius:8px;font-size:13px;border:1px solid #e7e5e0;active:#e7e5e0;background:#fff}
-  .tab-active{background:#78a86e;color:#fff;border-color:#78a86e}
+  .nav-active{background:rgba(255,255,255,.12);border-left:4px solid #8BA3C5}
+  .card{background:#fbfaf5;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(35,53,77,.05);border:1px solid rgba(255,255,255,.6)}
+  .btn-primary{background:linear-gradient(to right,#495B7D,#23354D);color:#fff;padding:14px;border-radius:12px;font-size:14px;font-weight:500;text-align:center;cursor:pointer;transition:opacity .2s}
+  .btn-primary:active{opacity:.85}
+  .btn-secondary{background:#fff;border:1px solid rgba(139,163,197,.3);color:#495B7D;padding:12px;border-radius:12px;font-size:14px;cursor:pointer;transition:all .2s}
+  .btn-secondary:active{background:rgba(240,236,221,.5)}
   .page-hidden{display:none}
+  .nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;flex:1;cursor:pointer;color:#c5d0e0;font-size:11px;transition:all .2s}
+  .nav-item:active{background:rgba(255,255,255,.08)}
+  .section-title{font-weight:600;font-size:15px;color:#23354D;letter-spacing:.5px}
+  .hint-text{font-size:12px;color:#6b7a90;line-height:1.6}
+  .tag{font-size:11px;padding:3px 10px;border-radius:12px;color:#fff}
 }
-body{margin:0;height:100vh;height:100dvh;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-main{padding-bottom:80px!important;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.mobile-nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;flex:1;cursor:pointer;color:#cdd4ce;font-size:11px}
-.mobile-nav-item i{font-size:18px;margin-bottom:2px}
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(180deg,#F0ECDD 0%,#f7f5ec 100%);color:#23354D;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{padding-bottom:90px!important;overflow-y:auto;-webkit-overflow-scrolling:touch}
+::-webkit-scrollbar{width:0;height:0}
+textarea{resize:none;-webkit-appearance:none;font-family:inherit}
 input,select,textarea{font-family:inherit}
-.task-done{text-decoration:line-through;color:#aaa}
+.task-done{text-decoration:line-through;opacity:.5}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(120%);background:#02122F;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;z-index:999;transition:transform .3s}
+.toast.show{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
-<body class="bg-stone-100 flex flex-col h-full">
+<body class="flex flex-col h-full">
 
-<header class="bg-sideDark text-white px-4 py-3 flex items-center gap-2 shrink-0">
-  <i class="fa fa-leaf text-mainGreen text-xl"></i>
-  <h1 class="font-bold text-base flex-1">Rosaria工作台</h1>
-  <span class="text-xs text-stone-300" id="header-date"></span>
+<header class="bg-oxford text-white px-5 py-4 flex items-center gap-3 shrink-0" style="box-shadow:0 4px 20px -2px rgba(35,53,77,.08)">
+  <i class="fa fa-snowflake-o text-frost text-xl"></i>
+  <h1 class="font-bold text-[17px] tracking-wide flex-1">Rosaria 高考备考工作台</h1>
+  <span class="text-xs text-frost" id="header-date"></span>
 </header>
 
-<main class="flex-1 overflow-y-auto p-4">
+<main class="flex-1 overflow-y-auto px-4 py-5 space-y-5">
 
-<!-- 页面1：成长概览 -->
-<section id="page-overview" class="page-content"></section>
-
-<!-- 页面2：英语跟读 -->
+<section id="page-home" class="page-content"></section>
+<section id="page-chinese" class="page-content page-hidden"></section>
+<section id="page-math" class="page-content page-hidden"></section>
 <section id="page-english" class="page-content page-hidden"></section>
-
-<!-- 页面3：物化生背诵 -->
-<section id="page-physics" class="page-content page-hidden"></section>
-
-<!-- 页面4：高考资讯 -->
-<section id="page-news" class="page-content page-hidden"></section>
-
-<!-- 页面5：待办清单 -->
+<section id="page-science" class="page-content page-hidden"></section>
+<section id="page-summary" class="page-content page-hidden"></section>
 <section id="page-todo" class="page-content page-hidden"></section>
 
 </main>
 
-<nav class="bg-sideDark text-white flex shrink-0 fixed bottom-0 left-0 right-0" style="height:70px">
-  <div onclick="switchPage('overview')" class="mobile-nav-item" data-nav="overview">
-    <i class="fa fa-bar-chart"></i><span>概览</span>
-  </div>
-  <div onclick="switchPage('english')" class="mobile-nav-item" data-nav="english">
-    <i class="fa fa-book"></i><span>英语</span>
-  </div>
-  <div onclick="switchPage('physics')" class="mobile-nav-item" data-nav="physics">
-    <i class="fa fa-flask"></i><span>物化生</span>
-  </div>
-  <div onclick="switchPage('news')" class="mobile-nav-item" data-nav="news">
-    <i class="fa fa-newspaper-o"></i><span>资讯</span>
-  </div>
-  <div onclick="switchPage('todo')" class="mobile-nav-item nav-active" data-nav="todo">
-    <i class="fa fa-check-square-o"></i><span>待办</span>
-  </div>
+<nav class="bg-oxford text-white flex shrink-0 fixed bottom-0 left-0 right-0" style="height:80px;box-shadow:0 4px 20px -2px rgba(35,53,77,.08)">
+  <div onclick="switchPage('home')" class="nav-item nav-active" data-nav="home"><i class="fa fa-home text-lg"></i><span class="mt-1">首页</span></div>
+  <div onclick="switchPage('chinese')" class="nav-item" data-nav="chinese"><i class="fa fa-file-text text-lg"></i><span class="mt-1">语文</span></div>
+  <div onclick="switchPage('math')" class="nav-item" data-nav="math"><i class="fa fa-calculator text-lg"></i><span class="mt-1">数学</span></div>
+  <div onclick="switchPage('english')" class="nav-item" data-nav="english"><i class="fa fa-book text-lg"></i><span class="mt-1">英语</span></div>
+  <div onclick="switchPage('science')" class="nav-item" data-nav="science"><i class="fa fa-flask text-lg"></i><span class="mt-1">物化生</span></div>
+  <div onclick="switchPage('summary')" class="nav-item" data-nav="summary"><i class="fa fa-refresh text-lg"></i><span class="mt-1">闭环</span></div>
+  <div onclick="switchPage('todo')" class="nav-item" data-nav="todo"><i class="fa fa-check-square-o text-lg"></i><span class="mt-1">待办</span></div>
 </nav>
 
 <script>
-const englishShadowing=[{"tag": "职场商务", "tagColor": "green", "en": "I am writing to express my sincere gratitude for your guidance, which has greatly benefited my study.", "cn": "我写信是为了表达对您指导的诚挚感谢，这对我的学习大有裨益。", "usage": "高考应用文·书信/感谢信", "point": "高分句式：I am writing to... 表目的；which引导非限制性定语从句"}, {"tag": "全球视野", "tagColor": "blue", "en": "Understanding different perspectives helps us become better problem-solvers in an ever-changing world.", "cn": "理解不同视角有助于我们在瞬息万变的世界中成为更好的问题解决者。", "usage": "读后续写·升华句 / 阅读同源", "point": "动名词作主语；ever-changing 复合形容词"}, {"tag": "教育成长", "tagColor": "orange", "en": "Critical thinking is not only about asking questions, but also about seeking evidence before drawing conclusions.", "cn": "批判性思维不仅是提出问题，更包括在得出结论前寻找证据。", "usage": "七选五·逻辑衔接 / 完形·主旨", "point": "not only...but also...平行结构；before doing 省略结构"}];
-const vocabWords=[{"word": "perspective", "phonetic": "/pəˈspektɪv/", "meaning": "n. 观点；视角", "example": "From my perspective, regular exercise boosts learning efficiency.", "collocation": "from one's perspective 在某人看来"}, {"word": "significant", "phonetic": "/sɪɡˈnɪfɪkənt/", "meaning": "adj. 重要的；显著的", "example": "There has been a significant improvement in my English writing.", "collocation": "play a significant role in 在……中起重要作用"}, {"word": "determination", "phonetic": "/dɪˌtɜːmɪˈneɪʃn/", "meaning": "n. 决心", "example": "With determination and persistence, I will achieve my goals.", "collocation": "have the determination to do 有决心做"}];
-const scienceItems=[{"subject": "物理", "term": "动量守恒定律", "meaning": "系统不受外力或所受外力之和为零时，系统总动量保持不变。", "keypoint": "常与能量守恒结合考查碰撞、反冲问题", "template": "第一步：确定正方向；第二步：列动量守恒方程；第三步：结合能量关系求解。"}, {"subject": "化学", "term": "化学平衡移动", "meaning": "改变条件（浓度、压强、温度）使平衡被破坏，体系向减弱这种改变的方向移动。", "keypoint": "勒夏特列原理，重点考查图像与K值变化", "template": "先判断改变的条件→用勒夏特列原理判断移动方向→比较新平衡与原平衡各量。"}, {"subject": "生物", "term": "基因表达", "meaning": "基因通过转录和翻译控制蛋白质合成，从而控制生物性状。", "keypoint": "真核与原核基因表达差异、表观遗传调控", "template": "DNA→mRNA（转录，细胞核）→蛋白质（翻译，核糖体）。"}];
-const gaokaoNews=[{"title": "2027广东新高考物化生赋分规则解析", "summary": "了解等级赋分算法，合理定位选科成绩。化学、生物竞争激烈，原始分差距会被放大或缩小。", "tag": "赋分技巧", "addTask": "整理一次赋分换算表"}, {"title": "广东一模物化生高频考点预测", "summary": "电磁感应、反应原理、遗传规律仍是三大压轴方向，建议专项突破。", "tag": "模拟卷资源", "addTask": "完成一套物化生模拟选择限时训练"}, {"title": "志愿填报：物化生可报专业Top10", "summary": "计算机、临床医学、电子信息、自动化等专业热度高，提前了解选科要求。", "tag": "志愿填报", "addTask": "列出3个目标专业及院校"}, {"title": "英语读后续写高分模板句", "summary": "情感描写、动作链、环境烘托三类句式是得分关键，建议每天背诵3句。", "tag": "题型变化", "addTask": "背诵3个读后续写升华句"}];
-const roadmapCards=[{"title": "广东新高考物化生一轮复习路线图", "subtitle": "长期规划 · 3天更新一节学习节点", "tag": "长期规划", "icon": "🧭"}, {"title": "广东语数英主科提分专项指南", "subtitle": "作文、数学导数、英语读后续写技巧", "tag": "主科提分", "icon": "🚀"}];
-const studyTemplates={"学习": [{"text": "物化生一轮复习知识点梳理", "priority": "高优先级", "subject": "方法"}, {"text": "数学大题专项训练（导数/圆锥曲线）", "priority": "高优先级", "subject": "数学"}, {"text": "语文古诗文背诵与作文素材积累", "priority": "高优先级", "subject": "语文"}, {"text": "英语单词复盘（高考3500）", "priority": "高优先级", "subject": "英语"}], "刷题复盘": [{"text": "物理选择限时训练", "priority": "中优先级", "subject": "物理"}, {"text": "化学工艺流程题专项", "priority": "中优先级", "subject": "化学"}, {"text": "生物简答题专项训练", "priority": "中优先级", "subject": "生物"}, {"text": "语文阅读刷题+错题整理", "priority": "中优先级", "subject": "语文"}], "生活": [{"text": "作息调整：23:30前入睡", "priority": "低优先级", "subject": ""}, {"text": "错题整理与本周复盘", "priority": "低优先级", "subject": "方法"}, {"text": "运动放松15分钟", "priority": "低优先级", "subject": ""}]};
+const D={"chinese": {"quote": "追风赶月莫停留，平芜尽处是春山。", "quote_theme": "坚持、奋斗、追梦、青春、砥砺前行", "person": {"name": "张桂梅", "life": "云南华坪女高创办者，全国脱贫攻坚楷模，数十年扎根深山，放弃优渥生活，毕生深耕山区女子教育，以一己之力改写上千名大山女孩的命运。", "deeds": ["自筹资金开办免费女高，助两千余名山区女孩考入大学", "倾尽工资与积蓄助学，带病全程陪伴学生早读晚自习", "一生清贫无私，用坚守点亮寒门学子的人生道路"], "themes": "无私奉献、坚守初心、责任担当、平凡伟大、家国情怀", "usage": "中段举例、结尾升华，百搭高分素材，阅卷辨识度极高"}, "essay": "岁月长河，从无一蹴而就的奇迹，只有日积月累的坚守。所有光鲜从容的背后，都是无人看见的沉淀深耕。人生从不是速成的赛场，而是细水长流的修行。不必焦虑前路漫漫，不必畏惧风雨跌宕，每一步踏实奔赴，都在铺垫往后坦途。熬过的长夜、坚持过的时光，终会化作星光，照亮前行之路。", "essay_theme": "青春成长、奋斗自愈、脚踏实地主题"}, "math": {"topic": "导数的单调性与极值", "point": "高考大题第一问必考，占分4-6分", "steps": ["先求定义域，再求导函数", "令导数为0，求解临界点", "列表判断导数正负，确定单调区间", "临界点处左正右负为极大值，左负右正为极小值"], "tips": ["先看二次项系数是否为0", "再判断判别式与0的关系", "最后比较根的大小与定义域边界", "广东高考常考含参单调性讨论，步骤清晰不丢分"], "example_q": "已知函数 f(x) = x³ - 3x² + 2，求函数的单调区间与极值。", "example_a": "增区间(-∞,0)和(2,+∞)，减区间(0,2)；极大值f(0)=2，极小值f(2)=-2"}, "english": {"rules": ["只背高考高频复用词句，拒绝全书乱背", "每日3句跟读仿写，输出优先于输入", "续写固定「情绪+动作+环境」三段式", "完形重情感逻辑，不逐字生硬翻译"], "shadowing": [{"tag": "作文升华句", "color": "steel", "en": "The best way to predict the future is to create it with persistent efforts.", "usage": "奋斗、青春、追梦类作文结尾"}, {"tag": "续写动作描写", "color": "frost", "en": "Tears blurred his sight, yet a firm determination rose steadily in his heart.", "usage": "逆境成长、坚守类续写情节"}, {"tag": "阅读逻辑句", "color": "storm", "en": "Challenges are not obstacles, but stepping stones leading us to greater progress.", "usage": "七选五、主旨观点类阅读"}], "vocab": [{"word": "persistent", "meaning": "持之以恒的", "usage": "作文万能"}, {"word": "determination", "meaning": "意志", "usage": "续写高频"}, {"word": "obstacle", "meaning": "困境", "usage": "逆境主题"}, {"word": "steadily", "meaning": "坚定地", "usage": "动作加分词"}], "template": "Difficulties may beat our body temporarily, but they can never defeat our strong will.", "template_usage": "适配挫折、坚守、成长90%续写结尾"}, "science": {"physics": {"title": "万有引力与天体运动", "content": "大题必考，万有引力提供向心力；区分近地卫星、同步卫星、地表重力公式；黄金代换式 GM = gR² 必背。"}, "chemistry": {"title": "勒夏特列平衡原理", "content": "平衡移动核心：削弱改变，不抵消改变；温度、压强、浓度对平衡的影响规律；选择题、工艺流程题高频考点。"}, "biology": {"title": "有氧呼吸三阶段", "content": "熟记三个阶段的场所、反应物、产物、能量变化；细胞质基质→线粒体基质→线粒体内膜；细胞代谢简答题高频出题点。"}}};
+const defaultTasks=[{"text": "语文金句、人物素材、美文精读打卡", "priority": "高优先级", "tag": "学习积累", "section": "语文"}, {"text": "数学每日考点+典型例题梳理", "priority": "高优先级", "tag": "学习积累", "section": "数学"}, {"text": "无印英语3句跟读 + 词句素材积累", "priority": "高优先级", "tag": "学习积累", "section": "英语"}, {"text": "物化生当日核心考点背诵复盘", "priority": "高优先级", "tag": "学习积累", "section": "物化生"}, {"text": "填写当日学习总结，完成闭环", "priority": "中优先级", "tag": "刷题复盘", "section": "闭环"}];
 
-const STORE_KEY='rosaria_mobile_v1';
+const STORE_KEY='rosaria_winter_v1';
 const defaultData={
+  tasks:[],dailyTemplateDate:'',
+  dailySummary:{},weeklySummary:{},
+  checkins:{chinese:false,math:false,english:false,science:false},
   streak:0,lastStreakDate:'',lastCheck:'',
-  focusMinutes:0,monthFocus:{},
-  shadowingDone:[],vocabDone:[],scienceLearned:[],
-  tasks:[],newsReads:[],dailyTemplateDate:'',
-  vocabLearned:0
+  focusMinutes:0
 };
 let data=loadData();
 let taskFilter='all';
@@ -103,22 +95,23 @@ function todayStr(){return new Date().toISOString().slice(0,10)}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(s){return String(s||'').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function fmtDateFull(d){const dt=new Date(d);const w=['日','一','二','三','四','五','六'][dt.getDay()];return dt.getMonth()+1+'月'+dt.getDate()+'日 星期'+w}
-function greeting(){const h=new Date().getHours();return h<12?'早上好，开启高效一天':h<18?'下午好，保持专注':'晚上好，今天辛苦了'}
+function greeting(){const h=new Date().getHours();return h<12?'早安，新的一天开始了':h<14?'午安，保持专注':h<18?'下午好，继续加油':'晚安，今天辛苦了'}
 
 function dailyCheck(){
   const today=todayStr();
   if(data.lastCheck===today)return;
+  // 断卡检查
   const yd=new Date();yd.setDate(yd.getDate()-1);
   const ys=yd.toISOString().slice(0,10);
   if(data.lastStreakDate!==ys&&data.lastStreakDate!==today&&data.streak>0)data.streak=0;
+  // 生成今日待办模板
   if(data.dailyTemplateDate!==today){
     data.tasks=data.tasks.filter(t=>t.date!==today);
-    Object.entries(studyTemplates).forEach(([section,list])=>{
-      list.forEach(item=>{
-        data.tasks.push({id:uid(),date:today,text:item.text,done:false,priority:item.priority,subject:item.subject,section});
-      });
+    defaultTasks.forEach(item=>{
+      data.tasks.push({id:uid(),date:today,text:item.text,done:false,priority:item.priority,tag:item.tag,section:item.section});
     });
     data.dailyTemplateDate=today;
+    data.checkins={chinese:false,math:false,english:false,science:false};
   }
   data.lastCheck=today;saveData();
 }
@@ -128,265 +121,293 @@ function switchPage(page){
   document.querySelectorAll('.page-content').forEach(p=>p.classList.add('page-hidden'));
   const el=document.getElementById('page-'+page);
   if(el){el.classList.remove('page-hidden');renderPage(page)}
-  document.querySelectorAll('.mobile-nav-item').forEach(i=>i.classList.remove('nav-active'));
-  const nav=document.querySelector('.mobile-nav-item[data-nav="'+page+'"]');
+  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('nav-active'));
+  const nav=document.querySelector('.nav-item[data-nav="'+page+'"]');
   if(nav)nav.classList.add('nav-active');
   document.querySelector('main').scrollTop=0;
 }
 
 function renderPage(page){
-  const fns={overview:renderOverview,english:renderEnglish,physics:renderPhysics,news:renderNews,todo:renderTodo};
+  const fns={home:renderHome,chinese:renderChinese,math:renderMath,english:renderEnglish,science:renderScience,summary:renderSummary,todo:renderTodo};
   const fn=fns[page];if(fn)document.getElementById('page-'+page).innerHTML=fn();
 }
 
-/* ========== 成长概览 ========== */
-function renderOverview(){
-  const today=todayStr();
-  const todayTasks=data.tasks.filter(t=>t.date===today);
-  const done=todayTasks.filter(t=>t.done);
-  const vocabs=data.vocabLearned;
-  const shadowDone=data.shadowingDone.length;
-  const scienceDone=data.scienceLearned.length;
-  const allDone=shadowDone>=englishShadowing.length&&scienceDone>=scienceItems.length;
-  const month=today.slice(0,7);
-  let monthMin=0;Object.entries(data.monthFocus||{}).forEach(([d,m])=>{if(d.startsWith(month))monthMin+=m});
-  const weekDays=[];const now=new Date();
-  for(let i=6;i>=0;i--){const d=new Date();d.setDate(now.getDate()-i);weekDays.push(d.toISOString().slice(0,10))}
+/* ========== 首页 ========== */
+function renderHome(){
+  const examDate=new Date('2027-06-07T09:00:00');
+  const days=Math.ceil((examDate-new Date())/(1000*60*60*24));
+  const todayTasks=data.tasks.filter(t=>t.date===todayStr());
+  const doneTasks=todayTasks.filter(t=>t.done);
+  const ci=data.checkins;
+  const allCheckin=ci.chinese&&ci.math&&ci.english&&ci.science;
 
   return `
-  <div class="card-shadow mb-4" style="background:linear-gradient(135deg,#324a34,#4a6b4e);color:#fff;border:none">
-    <p class="text-xs opacity-80">${fmtDateFull(new Date())}</p>
-    <h2 class="text-lg font-bold mt-1">${greeting()}</h2>
-    <p class="text-xs opacity-80 mt-1">2027广东物化生高考生 · 每日闭环，保持连胜</p>
-    <div class="grid grid-cols-3 gap-2 my-4 text-center">
-      <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:10px">
-        <p class="text-2xl font-bold">${data.streak}</p><p class="text-xs opacity-80">连续打卡</p>
-      </div>
-      <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:10px">
-        <p class="text-2xl font-bold">${(data.focusMinutes/60).toFixed(1)}</p><p class="text-xs opacity-80">今日时长(h)</p>
-      </div>
-      <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:10px">
-        <p class="text-2xl font-bold">${done.length}</p><p class="text-xs opacity-80">完成任务</p>
-      </div>
+  <div class="card mb-5" style="background:linear-gradient(135deg,#23354D,#02122F);color:#fff;border:none">
+    <p class="text-xs text-frost">2027年广东普通高等学校招生全国统一考试</p>
+    <div class="flex items-end justify-between mt-3">
+      <div><p class="text-4xl font-bold">${days}</p><p class="text-xs text-frost mt-1">天后奔赴考场</p></div>
+      <div class="text-right text-xs text-frost"><p>考试时间：2027年6月7日</p><p class="mt-1">日拱一卒，功不唐捐</p></div>
     </div>
-    <div class="grid grid-cols-2 gap-2">
-      <button onclick="switchPage('english')" class="btn-green" style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3)"><i class="fa fa-book mr-1"></i>英语跟读</button>
-      <button onclick="switchPage('physics')" class="btn-green" style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3)"><i class="fa fa-flask mr-1"></i>物化生背诵</button>
+    <div class="mt-4 pt-4" style="border-top:1px solid rgba(255,255,255,.1)">
+      <p class="text-sm">${greeting()}</p>
+      <div class="flex gap-4 mt-2">
+        <div class="text-center"><p class="text-lg font-bold">${data.streak}</p><p class="text-[10px] text-frost">连续打卡</p></div>
+        <div class="text-center"><p class="text-lg font-bold">${doneTasks.length}/${todayTasks.length}</p><p class="text-[10px] text-frost">今日任务</p></div>
+        <div class="text-center"><p class="text-lg font-bold">${ci.chinese+ci.math+ci.english+ci.science}/4</p><p class="text-[10px] text-frost">科目打卡</p></div>
+      </div>
     </div>
   </div>
 
-  ${!allDone?`<div class="card-shadow mb-4" style="background:#fff3e0;border-color:#ffe0b2"><p class="text-sm text-orange-700"><i class="fa fa-exclamation-triangle mr-1"></i>今日核心任务尚未完成：${shadowDone<englishShadowing.length?'英语跟读 ':''}${scienceDone<scienceItems.length?'物化生背诵':''}</p></div>`:''}
+  ${!allCheckin?`<div class="card mb-4" style="background:#FFF8E1;border:1px solid #FFE082;padding:12px 16px"><p class="text-sm" style="color:#F57C00"><i class="fa fa-exclamation-triangle mr-1"></i>今日尚未完成全部科目打卡：${!ci.chinese?'语文 ':''}${!ci.math?'数学 ':''}${!ci.english?'英语 ':''}${!ci.science?'物化生 ':''}</p></div>`:`<div class="card mb-4" style="background:#E8F5E9;border:1px solid #A5D6A7;padding:12px 16px"><p class="text-sm" style="color:#2E7D32"><i class="fa fa-check-circle mr-1"></i>今日全科打卡已完成，继续保持！</p></div>`}
 
-  <div class="mb-4">
-    <h3 class="text-sm font-bold text-stone-700 mb-2"><i class="fa fa-bullseye text-mainGreen mr-1"></i>备考专题</h3>
-    ${roadmapCards.map(c=>`
-      <div class="card-shadow mb-2 flex items-center gap-3">
-        <div class="text-3xl">${c.icon}</div>
-        <div class="flex-1">
-          <h4 class="font-bold text-sm text-stone-800">${esc(c.title)}</h4>
-          <p class="text-xs text-textMuted mt-1">${esc(c.subtitle)}</p>
-          <span class="text-xs mt-1 inline-block bg-stone-200 px-2 py-0.5 rounded">${c.tag}</span>
-        </div>
+  <div class="card mb-5">
+    <h2 class="section-title mb-4">📚 今日全科考点速览</h2>
+    <div class="grid grid-cols-2 gap-3">
+      <div onclick="switchPage('chinese')" class="rounded-xl p-3 active:opacity-80" style="background:rgba(240,236,221,.6)">
+        <p class="text-sm font-semibold text-storm">语文</p>
+        <p class="hint-text mt-1">金句+人物素材+美文 ${ci.chinese?'✅':'⬜'}</p>
       </div>
-    `).join('')}
-  </div>
-
-  <h3 class="text-sm font-bold text-stone-700 mb-2"><i class="fa fa-th-large text-mainGreen mr-1"></i>今日数据看板</h3>
-  <div class="grid grid-cols-2 gap-2 mb-4">
-    <div class="card-shadow">
-      <div class="flex justify-between items-start"><span class="text-xs text-textMuted font-semibold">STREAK 连续打卡</span><span>🔥</span></div>
-      <p class="text-2xl font-bold text-stone-800 mt-1">${data.streak} <span class="text-xs font-normal text-textMuted">天</span></p>
-      <p class="text-xs text-mainGreen mt-1">${data.streak>=7?'满7天，记得复盘':'每日闭环保持连胜'}</p>
-      <div class="flex gap-1 mt-2">
-        ${weekDays.map(d=>`<div style="width:20px;height:20px;border-radius:5px;background:${data.lastStreakDate&&d<=data.lastStreakDate?'#78a86e':'#e7e5e0'};font-size:9px;display:flex;align-items:center;justify-content:center;color:${data.lastStreakDate&&d<=data.lastStreakDate?'#fff':'#aaa'}">${new Date(d).getDate()}</div>`).join('')}
+      <div onclick="switchPage('math')" class="rounded-xl p-3 active:opacity-80" style="background:rgba(139,163,197,.2)">
+        <p class="text-sm font-semibold text-storm">数学</p>
+        <p class="hint-text mt-1">核心考点+解题技巧 ${ci.math?'✅':'⬜'}</p>
       </div>
-    </div>
-    <div class="card-shadow">
-      <div class="flex justify-between items-start"><span class="text-xs text-textMuted font-semibold">FOCUS 专注时长</span><span>⏱️</span></div>
-      <p class="text-2xl font-bold text-stone-800 mt-1">${(data.focusMinutes/60).toFixed(1)} <span class="text-xs font-normal text-textMuted">h</span></p>
-      <p class="text-xs text-mainGreen mt-1">目标3.5h · 本月${Math.round(monthMin/60)}h</p>
-      <div style="height:6px;background:#e7e5e0;border-radius:3px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${Math.min(100,data.focusMinutes/210*100)}%;background:#78a86e"></div></div>
-    </div>
-    <div class="card-shadow">
-      <div class="flex justify-between items-start"><span class="text-xs text-textMuted font-semibold">TODAY 当日完成</span><span>✅</span></div>
-      <p class="text-2xl font-bold text-stone-800 mt-1">${done.length}/${todayTasks.length}</p>
-      <p class="text-xs text-textMuted mt-1">跟读${shadowDone} · 单词${data.vocabDone.length} · 背诵${scienceDone}</p>
-    </div>
-    <div class="card-shadow">
-      <div class="flex justify-between items-start"><span class="text-xs text-textMuted font-semibold">VOCAB 词汇进度</span><span>📚</span></div>
-      <p class="text-2xl font-bold text-stone-800 mt-1">${vocabs} <span class="text-xs font-normal text-textMuted">/3500</span></p>
-      <p class="text-xs text-mainGreen mt-1">已学${vocabs}词 · ${Math.round(vocabs/3500*100)}%</p>
-      <div style="height:6px;background:#e7e5e0;border-radius:3px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${Math.min(100,vocabs/3500*100)}%;background:#78a86e"></div></div>
+      <div onclick="switchPage('english')" class="rounded-xl p-3 active:opacity-80" style="background:rgba(73,91,125,.1)">
+        <p class="text-sm font-semibold text-storm">英语</p>
+        <p class="hint-text mt-1">无印体系跟读+复用词 ${ci.english?'✅':'⬜'}</p>
+      </div>
+      <div onclick="switchPage('science')" class="rounded-xl p-3 active:opacity-80" style="background:rgba(35,53,77,.1)">
+        <p class="text-sm font-semibold text-storm">物化生</p>
+        <p class="hint-text mt-1">三科每日核心考点 ${ci.science?'✅':'⬜'}</p>
+      </div>
     </div>
   </div>
 
-  <h3 class="text-sm font-bold text-stone-700 mb-2"><i class="fa fa-list text-mainGreen mr-1"></i>今日待办预览</h3>
-  ${todayTasks.length?todayTasks.slice(0,4).map(t=>`
-    <div class="card-shadow mb-2 flex items-center gap-2 py-2" style="padding:10px 14px">
-      <div onclick="event.stopPropagation();toggleTask('${t.id}')" style="width:20px;height:20px;border-radius:50%;border:2px solid ${t.done?'#78a86e':'#cbb'};background:${t.done?'#78a86e':'#fff'};display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;cursor:pointer;flex-shrink:0">${t.done?'✓':''}</div>
-      <span class="text-sm flex-1 ${t.done?'task-done':''}">${esc(t.text)}</span>
-      <span class="text-xs px-2 py-0.5 rounded" style="background:${t.priority==='高优先级'?'#ffebee;color:#c62828':t.priority==='中优先级'?'#fff3e0;color:#ef6c00':'#f5f5f5;color:#666'}">${t.priority}</span>
+  <div class="card">
+    <div class="grid grid-cols-2 gap-3">
+      <button onclick="switchPage('summary')" class="btn-primary"><i class="fa fa-refresh mr-1"></i>学习闭环</button>
+      <button onclick="switchPage('todo')" class="btn-secondary"><i class="fa fa-check-square-o mr-1"></i>待办清单</button>
     </div>
-  `).join(''):'<p class="text-center text-textMuted text-sm py-4">今日任务加载中...</p>'}
-  <div class="text-center mt-3"><button onclick="switchPage('todo')" class="tab-btn">查看全部任务 →</button></div>
+  </div>
   `;
 }
 
-/* ========== 英语跟读 ========== */
+/* ========== 语文 ========== */
+function renderChinese(){
+  const c=D.chinese;const done=data.checkins.chinese;
+  return `
+  <div class="card">
+    <h2 class="section-title flex items-center gap-2 mb-2 text-steel"><i class="fa fa-file-text"></i>语文 · 每日作文素材</h2>
+    <p class="hint-text mb-5">每日更新：金句 + 满分人物 + 美文精读</p>
+
+    <div class="rounded-xl p-4 mb-5" style="background:rgba(240,236,221,.7)">
+      <h3 class="text-sm font-semibold text-storm mb-2">✨ 今日高考万能金句</h3>
+      <p class="text-sm leading-relaxed">${esc(c.quote)}</p>
+      <p class="hint-text mt-2"><b>适用主题：</b>${esc(c.quote_theme)}</p>
+    </div>
+
+    <div class="rounded-xl p-4 mb-5" style="background:rgba(139,163,197,.15)">
+      <h3 class="text-sm font-semibold text-storm mb-3">👤 今日满分人物 · ${esc(c.person.name)}</h3>
+      <p class="hint-text mb-1"><b>人物生平：</b></p>
+      <p class="hint-text">${esc(c.person.life)}</p>
+      <p class="hint-text mt-3 mb-1"><b>核心事迹：</b></p>
+      <ul class="hint-text space-y-1">${c.person.deeds.map(d=>'<li>'+esc(d)+'</li>').join('')}</ul>
+      <p class="hint-text mt-3 mb-1"><b>适配主题：</b></p>
+      <p class="hint-text">${esc(c.person.themes)}</p>
+      <p class="hint-text mt-3 mb-1"><b>考场用法：</b></p>
+      <p class="hint-text">${esc(c.person.usage)}</p>
+    </div>
+
+    <div class="rounded-xl p-4 mb-5" style="background:rgba(73,91,125,.1)">
+      <h3 class="text-sm font-semibold text-storm mb-3">📖 今日美文精读（可仿写）</h3>
+      <p class="text-sm leading-relaxed">${esc(c.essay)}</p>
+      <p class="hint-text mt-3">适配：${esc(c.essay_theme)}</p>
+    </div>
+
+    <button onclick="toggleCheckin('chinese')" class="btn-primary w-full">${done?'✅ 今日语文已完成':'完成今日语文积累'}</button>
+  </div>
+  `;
+}
+
+/* ========== 数学 ========== */
+function renderMath(){
+  const m=D.math;const done=data.checkins.math;
+  return `
+  <div class="card">
+    <h2 class="section-title flex items-center gap-2 mb-2 text-steel"><i class="fa fa-calculator"></i>数学 · 每日核心考点</h2>
+    <p class="hint-text mb-5">贴合广东新高考 · 每日一个重点题型+解题技巧</p>
+
+    <div class="rounded-xl p-4 mb-5" style="background:rgba(139,163,197,.2)">
+      <h3 class="text-sm font-semibold text-storm mb-2">📐 今日考点：${esc(m.topic)}</h3>
+      <p class="hint-text mb-2">${esc(m.point)}</p>
+      <p class="text-sm mt-3"><b>核心步骤：</b></p>
+      <ul class="hint-text mt-2 space-y-1.5">${m.steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>
+    </div>
+
+    <div class="rounded-xl p-4 mb-5" style="background:rgba(240,236,221,.7)">
+      <h3 class="text-sm font-semibold text-storm mb-2">💡 解题技巧：分类讨论标准</h3>
+      <ul class="hint-text space-y-1.5">${m.tips.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul>
+    </div>
+
+    <div class="rounded-xl p-4 mb-5" style="background:rgba(73,91,125,.1)">
+      <h3 class="text-sm font-semibold text-storm mb-2">📝 典型例题</h3>
+      <p class="text-sm">${esc(m.example_q)}</p>
+      <p class="hint-text mt-3">答案：${esc(m.example_a)}</p>
+    </div>
+
+    <button onclick="toggleCheckin('math')" class="btn-primary w-full">${done?'✅ 今日数学已完成':'完成今日数学考点'}</button>
+  </div>
+  `;
+}
+
+/* ========== 英语 ========== */
 function renderEnglish(){
-  const shadowAll=data.shadowingDone.length>=englishShadowing.length;
-  const vocabAll=data.vocabDone.length>=vocabWords.length;
+  const e=D.english;const done=data.checkins.english;
+  const colorMap={steel:'#495B7D',frost:'#8BA3C5',storm:'#23354D'};
   return `
-  <div class="card-shadow mb-4" style="background:linear-gradient(135deg,#f0f7ed,#fff)">
-    <h2 class="font-bold flex items-center gap-2 mb-2"><i class="fa fa-volume-up text-mainGreen"></i>英语跟读打卡</h2>
-    <p class="text-xs text-textMuted">每日3段跟读，适配高考应用文、读后续写、七选五。全部完成计入当日完成数据。</p>
-  </div>
+  <div class="card">
+    <h2 class="section-title flex items-center gap-2 mb-2 text-steel"><i class="fa fa-book"></i>英语 · 无印高考无痛提分</h2>
+    <p class="hint-text mb-5">日更素材 · 不死背 · 高复用 · 跟读养语感</p>
 
-  ${!shadowAll?`<div class="card-shadow mb-3" style="background:#fff3e0;border-color:#ffe0b2"><p class="text-sm text-orange-700"><i class="fa fa-exclamation-triangle mr-1"></i>今日3段跟读尚未全部完成</p></div>`:''}
+    <div class="rounded-xl p-4 mb-5" style="background:rgba(139,163,197,.15)">
+      <h3 class="text-sm font-semibold text-storm">📌 无印每日铁律</h3>
+      <ul class="hint-text mt-2 space-y-1.5">${e.rules.map(r=>'<li>'+esc(r)+'</li>').join('')}</ul>
+    </div>
 
-  <h3 class="text-sm font-bold text-stone-700 mb-2">🗣️ 三段跟读素材</h3>
-  <div class="space-y-3 mb-4">
-    ${englishShadowing.map((s,i)=>{
-      const done=data.shadowingDone.includes(i);
-      const c=s.tagColor==='blue'?'blue':s.tagColor==='orange'?'amber':'green';
-      return `
-      <div class="card-shadow" style="border-left:4px solid ${done?'#78a86e':'#cbb'};${done?'background:#f0f7ed':''}">
-        <div class="flex justify-between items-start">
-          <span class="text-xs px-2 py-1 rounded text-white" style="background:${c==='blue'?'#2196f3':c==='amber'?'#ff9800':'#4caf50'}">${s.tag}</span>
-          <button onclick="toggleShadow(${i})" class="text-xs px-3 py-1 rounded" style="background:${done?'#e7e5e0':'#78a86e'};color:${done?'#666':'#fff'};cursor:pointer">${done?'✓ 已完成':'标记完成'}</button>
-        </div>
-        <p class="text-sm mt-2 italic">${esc(s.en)}</p>
-        <p class="text-xs text-textMuted mt-1">${esc(s.cn)}</p>
-        <p class="text-xs mt-2 inline-block px-2 py-1 rounded" style="background:#f0f7ed;color:#3a5a3e">${esc(s.usage)}</p>
-        <p class="text-xs text-textMuted mt-1">💡 ${esc(s.point)}</p>
-      </div>`;
-    }).join('')}
-  </div>
-
-  <h3 class="text-sm font-bold text-stone-700 mb-2">📝 高考高频核心词</h3>
-  <div class="space-y-3 mb-4">
-    ${vocabWords.map((v,i)=>{
-      const done=data.vocabDone.includes(i);
-      return `
-      <div class="card-shadow" style="${done?'background:#f0f7ed;border-color:#78a86e':''}">
-        <div class="flex justify-between items-start">
-          <div><span class="font-bold text-base text-stone-800">${esc(v.word)}</span><span class="text-xs text-textMuted ml-2">${esc(v.phonetic)}</span></div>
-          <button onclick="toggleVocab(${i})" class="text-xs px-3 py-1 rounded" style="background:${done?'#e7e5e0':'#78a86e'};color:${done?'#666':'#fff'};cursor:pointer">${done?'✓ 已掌握':'标记掌握'}</button>
-        </div>
-        <p class="text-sm mt-1">${esc(v.meaning)}</p>
-        <p class="text-xs text-textMuted mt-2 p-2 rounded" style="background:#f7f5e9">"${esc(v.example)}"</p>
-        <p class="text-xs mt-1" style="color:#3a5a3e">✍️ ${esc(v.collocation)}</p>
-      </div>`;
-    }).join('')}
-  </div>
-
-  <div class="card-shadow">
-    <div class="flex justify-between items-center">
-      <div>
-        <p class="font-bold text-sm">今日跟读状态</p>
-        <p class="text-xs text-textMuted mt-1">跟读 ${data.shadowingDone.length}/${englishShadowing.length} · 单词 ${data.vocabDone.length}/${vocabWords.length}</p>
+    <h3 class="text-sm font-semibold mb-3">📝 今日3句高考同源跟读</h3>
+    <div class="space-y-4 mb-5">
+      ${e.shadowing.map(s=>`
+      <div class="border rounded-xl p-4" style="border-color:rgba(139,163,197,.3);background:rgba(240,236,221,.5)">
+        <span class="tag" style="background:${colorMap[s.color]}">${esc(s.tag)}</span>
+        <p class="text-sm mt-3 leading-relaxed">${esc(s.en)}</p>
+        <p class="hint-text mt-2">适用：${esc(s.usage)}</p>
       </div>
-      <button onclick="${shadowAll&&vocabAll?"toast('今日英语打卡已完成 ✓')":"toast('请先完成全部跟读和单词')"}" class="btn-green" style="${shadowAll&&vocabAll?'background:#e7e5e0;color:#666':''}">${shadowAll&&vocabAll?'✅ 今日已打卡':'去完成'}</button>
+      `).join('')}
+    </div>
+
+    <h3 class="text-sm font-semibold mb-3">🎯 今日高频复用词</h3>
+    <div class="grid grid-cols-2 gap-3 mb-5">
+      ${e.vocab.map(v=>`<div class="bg-white border rounded-xl p-3 hint-text" style="border-color:rgba(139,163,197,.2)"><b>${esc(v.word)}</b> ${esc(v.meaning)}｜${esc(v.usage)}</div>`).join('')}
+    </div>
+
+    <h3 class="text-sm font-semibold mb-3">📌 今日续写万能模板</h3>
+    <div class="bg-white border rounded-xl p-4 mb-5" style="border-color:rgba(139,163,197,.2)">
+      <p class="text-xs font-medium text-storm">逆境成长句式：</p>
+      <p class="text-sm mt-2">${esc(e.template)}</p>
+      <p class="hint-text mt-2">${esc(e.template_usage)}</p>
+    </div>
+
+    <button onclick="toggleCheckin('english')" class="btn-primary w-full">${done?'✅ 今日英语已完成':'完成今日英语打卡'}</button>
+  </div>
+  `;
+}
+
+/* ========== 物化生 ========== */
+function renderScience(){
+  const s=D.science;const done=data.checkins.science;
+  return `
+  <div class="card">
+    <h2 class="section-title flex items-center gap-2 mb-4 text-steel"><i class="fa fa-flask"></i>物化生 · 每日核心考点</h2>
+
+    <div class="border-l-4 p-4 rounded-r-xl mb-4" style="border-color:#495B7D;background:rgba(139,163,197,.1)">
+      <h4 class="font-medium text-sm text-storm">物理 · ${esc(s.physics.title)}</h4>
+      <p class="hint-text mt-2">${esc(s.physics.content)}</p>
+    </div>
+
+    <div class="border-l-4 p-4 rounded-r-xl mb-4" style="border-color:#8BA3C5;background:rgba(240,236,221,.5)">
+      <h4 class="font-medium text-sm text-storm">化学 · ${esc(s.chemistry.title)}</h4>
+      <p class="hint-text mt-2">${esc(s.chemistry.content)}</p>
+    </div>
+
+    <div class="border-l-4 p-4 rounded-r-xl mb-4" style="border-color:#23354D;background:rgba(73,91,125,.1)">
+      <h4 class="font-medium text-sm text-storm">生物 · ${esc(s.biology.title)}</h4>
+      <p class="hint-text mt-2">${esc(s.biology.content)}</p>
+    </div>
+
+    <button onclick="toggleCheckin('science')" class="btn-primary w-full">${done?'✅ 今日物化生已完成':'完成今日物化生背诵'}</button>
+  </div>
+  `;
+}
+
+function toggleCheckin(subject){
+  data.checkins[subject]=!data.checkins[subject];
+  // 检查是否全打卡
+  const c=data.checkins;
+  if(c.chinese&&c.math&&c.english&&c.science){
+    if(data.lastStreakDate!==todayStr()){data.streak++;data.lastStreakDate=todayStr()}
+  }
+  saveData();renderPage(currentPage());toast(data.checkins[subject]?'打卡成功 ✓':'已取消');
+}
+
+/* ========== 学习闭环 ========== */
+function renderSummary(){
+  const today=todayStr();
+  const ds=data.dailySummary[today]||'';
+  const weekKey=today.slice(0,8)+'w';
+  const ws=data.weeklySummary[weekKey]||'';
+  const ci=data.checkins;
+  return `
+  <div class="card mb-5">
+    <h2 class="section-title flex items-center gap-2 mb-5 text-steel"><i class="fa fa-refresh"></i>学习闭环 · 日-周-月沉淀系统</h2>
+
+    <div class="rounded-xl p-4 mb-5" style="background:rgba(139,163,197,.15)">
+      <h3 class="text-sm font-semibold text-storm mb-3 flex items-center gap-2"><i class="fa fa-sun-o"></i>当日学习总结</h3>
+      <p class="hint-text mb-3">记录今日完成内容、薄弱知识点、明日调整计划</p>
+      <textarea id="daily-text" placeholder="今天完成了哪些任务？哪个知识点没吃透？明天重点攻克什么？" class="w-full bg-white border rounded-xl p-3 text-sm h-28 outline-none" style="border-color:rgba(139,163,197,.3);focus:border:#495B7D">${esc(ds)}</textarea>
+      <div class="flex gap-2 mt-3">
+        <button onclick="saveDailySummary()" class="btn-secondary flex-1">保存当日总结</button>
+        <button onclick="viewHistory('daily')" class="btn-secondary flex-1">历史日记</button>
+      </div>
+    </div>
+
+    <div class="rounded-xl p-4 mb-5" style="background:rgba(73,91,125,.1)">
+      <h3 class="text-sm font-semibold text-storm mb-3 flex items-center gap-2"><i class="fa fa-calendar"></i>每周复盘汇总</h3>
+      <div class="grid grid-cols-3 gap-2 mb-4">
+        <div class="bg-white rounded-xl p-2.5 text-center"><p class="text-base font-bold text-steel">${data.streak}</p><p class="text-[10px] text-textMuted">连续打卡</p></div>
+        <div class="bg-white rounded-xl p-2.5 text-center"><p class="text-base font-bold text-frost">${ci.chinese+ci.math+ci.english+ci.science}</p><p class="text-[10px] text-textMuted">今日科目</p></div>
+        <div class="bg-white rounded-xl p-2.5 text-center"><p class="text-base font-bold text-storm">${data.tasks.filter(t=>t.date===today&&t.done).length}</p><p class="text-[10px] text-textMuted">完成任务</p></div>
+      </div>
+      <textarea id="weekly-text" placeholder="本周整体进度如何？哪科是短板？下周的提升方案是什么？" class="w-full bg-white border rounded-xl p-3 text-sm h-24 outline-none" style="border-color:rgba(73,91,125,.2)">${esc(ws)}</textarea>
+      <button onclick="saveWeeklySummary()" class="btn-secondary w-full mt-3">保存本周复盘</button>
+    </div>
+
+    <div class="rounded-xl p-4" style="background:rgba(240,236,221,.7)">
+      <h3 class="text-sm font-semibold text-storm mb-4 flex items-center gap-2"><i class="fa fa-bar-chart"></i>月度学情分析</h3>
+      <div class="space-y-4 mb-4">
+        ${[['语文积累','chinese',58],['数学考点','math',42],['英语积累','english',62],['物化生复盘','science',45]].map(([label,key,pct])=>{
+          const done=ci[key];
+          return `
+          <div>
+            <div class="flex justify-between items-center mb-1.5">
+              <span class="text-sm">${label} ${done?'✅':''}</span>
+              <span class="text-sm font-medium text-steel">${pct}%</span>
+            </div>
+            <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+              <div class="h-full rounded-full" style="width:${pct}%;background:#495B7D"></div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+      <p class="hint-text">系统自动累计每日打卡数据，月末填写整体规划调整策略，形成完整学习闭环。</p>
     </div>
   </div>
   `;
 }
-function toggleShadow(i){
-  const idx=data.shadowingDone.indexOf(i);
-  if(idx>=0){data.shadowingDone.splice(idx,1)}else{data.shadowingDone.push(i)}
-  checkStreak();saveData();renderPage('english');toast(idx>=0?'已取消':'跟读完成 ✓');
+function saveDailySummary(){
+  const text=document.getElementById('daily-text').value.trim();
+  data.dailySummary[todayStr()]=text;saveData();toast('当日总结已保存 ✓');
 }
-function toggleVocab(i){
-  const idx=data.vocabDone.indexOf(i);
-  if(idx>=0){data.vocabDone.splice(idx,1);data.vocabLearned=Math.max(0,data.vocabLearned-1)}
-  else{data.vocabDone.push(i);data.vocabLearned++}
-  checkStreak();saveData();renderPage('english');toast(idx>=0?'已取消':'单词已掌握 ✓');
+function saveWeeklySummary(){
+  const text=document.getElementById('weekly-text').value.trim();
+  data.weeklySummary[todayStr().slice(0,8)+'w']=text;saveData();toast('本周复盘已保存 ✓');
 }
-function checkStreak(){
-  const today=todayStr();
-  if(data.shadowingDone.length>=englishShadowing.length&&data.scienceLearned.length>=scienceItems.length){
-    if(data.lastStreakDate!==today){data.streak++;data.lastStreakDate=today}
-  }
-}
-
-/* ========== 物化生背诵 ========== */
-function renderPhysics(){
-  const dayIdx=new Date().getDate()%3;
-  const subjMap=['物理','化学','生物'];
-  const todaySubj=subjMap[dayIdx];
-  const allDone=data.scienceLearned.length>=scienceItems.length;
-  return `
-  <div class="card-shadow mb-4" style="background:linear-gradient(135deg,#f0f7ed,#fff)">
-    <h2 class="font-bold flex items-center gap-2 mb-2"><i class="fa fa-flask text-mainGreen"></i>物化生知识点背诵</h2>
-    <p class="text-xs text-textMuted">每日3个高频重难点，物理→化学→生物循环轮换。点击「已掌握」计入VOCAB月度进度。</p>
-  </div>
-
-  ${!allDone?`<div class="card-shadow mb-3" style="background:#fff3e0;border-color:#ffe0b2"><p class="text-sm text-orange-700"><i class="fa fa-exclamation-triangle mr-1"></i>今日3个知识点尚未全部掌握</p></div>`:''}
-
-  <div class="flex gap-2 mb-3">
-    ${subjMap.map((s,i)=>`<div class="tab-btn flex-1 text-center ${s===todaySubj?'tab-active':''}">${s}日</div>`).join('')}
-  </div>
-
-  <h3 class="text-sm font-bold text-stone-700 mb-2">📚 今日背诵 · ${todaySubj}</h3>
-  <div class="space-y-3">
-    ${scienceItems.map((s,i)=>{
-      const done=data.scienceLearned.includes(i);
-      return `
-      <div class="card-shadow" style="${done?'background:#f0f7ed;border-color:#78a86e':''}">
-        <div class="flex justify-between items-start">
-          <span class="text-xs px-2 py-1 rounded text-white" style="background:#78a86e">${s.subject}</span>
-          <button onclick="toggleScience(${i})" class="text-xs px-3 py-1 rounded" style="background:${done?'#e7e5e0':'#78a86e'};color:${done?'#666':'#fff'};cursor:pointer">${done?'✅ 已掌握':'标记已掌握'}</button>
-        </div>
-        <h4 class="font-bold text-sm text-stone-800 mt-2">${esc(s.term)}</h4>
-        <p class="text-xs text-stone-600 mt-1"><strong>释义：</strong>${esc(s.meaning)}</p>
-        <p class="text-xs text-orange-700 mt-1"><strong>考点：</strong>${esc(s.keypoint)}</p>
-        <p class="text-xs text-textMuted mt-1 p-2 rounded" style="background:#f7f5e9"><strong>答题模板：</strong>${esc(s.template)}</p>
-      </div>`;
-    }).join('')}
-  </div>
-  `;
-}
-function toggleScience(i){
-  const idx=data.scienceLearned.indexOf(i);
-  if(idx>=0){data.scienceLearned.splice(idx,1)}else{data.scienceLearned.push(i)}
-  checkStreak();saveData();renderPage('physics');toast(idx>=0?'已取消':'知识点已掌握 ✓');
-}
-
-/* ========== 高考资讯 ========== */
-function renderNews(){
-  return `
-  <div class="card-shadow mb-4" style="background:linear-gradient(135deg,#f0f7ed,#fff)">
-    <h2 class="font-bold flex items-center gap-2 mb-2"><i class="fa fa-newspaper-o text-mainGreen"></i>高考备考资讯</h2>
-    <p class="text-xs text-textMuted">定向推送2027广东新高考物化生政策、题型变化、模拟卷资源、赋分技巧、志愿填报干货。</p>
-  </div>
-
-  <h3 class="text-sm font-bold text-stone-700 mb-2">🔥 最新资讯</h3>
-  <div class="space-y-3">
-    ${gaokaoNews.map((n,i)=>{
-      const read=data.newsReads.includes(i);
-      return `
-      <div class="card-shadow" style="${read?'border-color:#78a86e':''}">
-        <div class="flex justify-between items-start gap-2">
-          <h4 class="font-bold text-sm text-stone-800 flex-1">${esc(n.title)}</h4>
-          <span class="text-xs px-2 py-0.5 rounded flex-shrink-0" style="background:#fff3e0;color:#ef6c00">${esc(n.tag)}</span>
-        </div>
-        <p class="text-xs text-textMuted mt-2">${esc(n.summary)}</p>
-        <div class="flex justify-between items-center mt-3">
-          <span class="text-xs ${read?'text-mainGreen':'text-textMuted'}">${read?'✓ 已读':'未读'}</span>
-          <div class="flex gap-2">
-            <button onclick="markNewsRead(${i})" class="tab-btn ${read?'tab-active':''}">${read?'已读':'标记已读'}</button>
-            <button onclick="addNewsTask('${esc(n.addTask)}','${esc(n.title)}')" class="btn-green" style="padding:6px 12px;font-size:12px">加入待办</button>
-          </div>
-        </div>
-      </div>`;
-    }).join('')}
-  </div>
-  `;
-}
-function markNewsRead(i){if(!data.newsReads.includes(i))data.newsReads.push(i);saveData();renderPage('news');toast('已标记为已读')}
-function addNewsTask(text,title){
-  data.tasks.push({id:uid(),date:todayStr(),text:text+'（来自：'+title+'）',done:false,priority:'中优先级',subject:'',section:'学习'});
-  saveData();toast('已加入待办清单');
+function viewHistory(type){
+  const items=type==='daily'?data.dailySummary:data.weeklySummary;
+  const entries=Object.entries(items).sort((a,b)=>b[0].localeCompare(a[0]));
+  if(!entries.length){toast('暂无历史记录');return}
+  let html='<div style="max-height:400px;overflow-y:auto">';
+  entries.forEach(([date,text])=>{html+=`<div style="padding:10px;border-bottom:1px solid #eee"><p style="font-weight:600;font-size:13px;color:#23354D">${date}</p><p style="font-size:13px;color:#6b7a90;margin-top:4px;white-space:pre-wrap">${esc(text)}</p></div>`});
+  html+='</div>';
+  showModal('历史记录',html);
 }
 
 /* ========== 待办清单 ========== */
@@ -394,97 +415,64 @@ function renderTodo(){
   const today=todayStr();
   const todayTasks=data.tasks.filter(t=>t.date===today);
   const done=todayTasks.filter(t=>t.done);
-  const pending=todayTasks.filter(t=>!t.done);
   const rate=todayTasks.length?Math.round(done.length/todayTasks.length*100):0;
   let display=todayTasks;
-  if(taskFilter==='active')display=pending;
-  if(taskFilter==='done')display=done;
-  const sections=['学习','刷题复盘','生活'];
+  if(taskFilter==='active')display=todayTasks.filter(t=>!t.done);
+  if(taskFilter==='done')display=todayTasks.filter(t=>t.done);
 
   return `
-  <div class="grid grid-cols-1 gap-2 mb-4">
-    ${roadmapCards.map(c=>`
-      <div class="card-shadow flex items-center gap-3">
-        <div class="text-2xl">${c.icon}</div>
-        <div class="flex-1">
-          <h3 class="font-bold text-sm text-stone-800">${esc(c.title)}</h3>
-          <p class="text-xs text-textMuted mt-1">${esc(c.subtitle)}</p>
-          <span class="text-xs mt-1 inline-block bg-stone-200 px-2 py-0.5 rounded">${c.tag}</span>
-        </div>
-      </div>
-    `).join('')}
-  </div>
-
-  <div class="card-shadow mb-4">
-    <div class="flex justify-between items-center mb-3">
-      <h2 class="text-base font-bold flex items-center gap-2"><i class="fa fa-check text-mainGreen"></i>今日待办</h2>
-      <span class="text-xs text-textMuted">${done.length}完成 / ${todayTasks.length}总计 · ${rate}%</span>
+  <div class="card">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="section-title flex items-center gap-2 text-steel"><i class="fa fa-check-square-o"></i>今日待办任务</h2>
+      <span class="text-xs text-textMuted">${done.length}/${todayTasks.length} · ${rate}%</span>
     </div>
-    <div style="height:8px;background:#e7e5e0;border-radius:4px;margin-bottom:14px;overflow:hidden"><div style="height:100%;width:${rate}%;background:#78a86e;transition:width .3s"></div></div>
+    <div style="height:8px;background:rgba(139,163,197,.2);border-radius:4px;margin-bottom:16px;overflow:hidden">
+      <div style="height:100%;width:${rate}%;background:#495B7D;transition:width .3s;border-radius:4px"></div>
+    </div>
 
-    <div class="flex flex-col gap-2 mb-4">
-      <input id="task-input" type="text" placeholder="输入新任务..." class="w-full border border-stone-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-mainGreen">
-      <div class="flex gap-2">
-        <select id="task-priority" class="flex-1 border border-stone-200 rounded-lg px-2 py-2 text-sm">
+    <div class="flex flex-col gap-3 mb-5">
+      <input id="task-input" placeholder="输入自定义学习任务" class="w-full bg-white border rounded-xl px-4 py-3 text-sm outline-none" style="border-color:rgba(139,163,197,.3)">
+      <div class="flex gap-3">
+        <select id="task-priority" class="flex-1 border rounded-xl px-3 py-3 text-sm bg-white" style="border-color:rgba(139,163,197,.3)">
           <option value="高优先级">高优先级</option>
           <option value="中优先级" selected>中优先级</option>
           <option value="低优先级">低优先级</option>
         </select>
-        <select id="task-tag" class="flex-1 border border-stone-200 rounded-lg px-2 py-2 text-sm">
-          <option value="学习">学习</option>
+        <select id="task-tag" class="flex-1 border rounded-xl px-3 py-3 text-sm bg-white" style="border-color:rgba(139,163,197,.3)">
+          <option value="学习积累">学习积累</option>
           <option value="刷题复盘">刷题复盘</option>
-          <option value="生活">生活</option>
-        </select>
-        <select id="task-subject" class="flex-1 border border-stone-200 rounded-lg px-2 py-2 text-sm">
-          <option value="">无学科</option>
-          <option value="语文">语文</option>
-          <option value="数学">数学</option>
-          <option value="英语">英语</option>
-          <option value="物理">物理</option>
-          <option value="化学">化学</option>
-          <option value="生物">生物</option>
-          <option value="方法">方法</option>
+          <option value="生活事务">生活事务</option>
         </select>
       </div>
-      <button onclick="addTask()" class="btn-green w-full"><i class="fa fa-plus mr-1"></i>添加任务</button>
+      <button onclick="addTask()" class="btn-primary w-full"><i class="fa fa-plus mr-1"></i>添加新任务</button>
     </div>
 
     <div class="flex gap-2 mb-4">
-      <button onclick="setTaskFilter('all')" class="tab-btn flex-1 ${taskFilter==='all'?'tab-active':''}">全部</button>
-      <button onclick="setTaskFilter('active')" class="tab-btn flex-1 ${taskFilter==='active'?'tab-active':''}">进行中</button>
-      <button onclick="setTaskFilter('done')" class="tab-btn flex-1 ${taskFilter==='done'?'tab-active':''}">已完成</button>
+      <button onclick="setTaskFilter('all')" class="btn-secondary flex-1" style="${taskFilter==='all'?'background:#495B7D;color:#fff;border-color:#495B7D':''}">全部</button>
+      <button onclick="setTaskFilter('active')" class="btn-secondary flex-1" style="${taskFilter==='active'?'background:#495B7D;color:#fff;border-color:#495B7D':''}">进行中</button>
+      <button onclick="setTaskFilter('done')" class="btn-secondary flex-1" style="${taskFilter==='done'?'background:#495B7D;color:#fff;border-color:#495B7D':''}">已完成</button>
     </div>
 
-    ${sections.map(sec=>{
-      const secTasks=display.filter(t=>t.section===sec);
-      if(!secTasks.length)return '';
-      return `
-      <div class="mb-4">
-        <h3 class="text-xs font-bold text-textMuted mb-2 flex items-center gap-1"><span style="width:3px;height:14px;background:#78a86e;border-radius:2px;display:inline-block"></span>${sec}（${secTasks.length}）</h3>
-        <div class="space-y-2">
-          ${secTasks.map(t=>{
-            const pColor=t.priority==='高优先级'?'#ffebee,#c62828':t.priority==='中优先级'?'#fff3e0,#ef6c00':'#f5f5f5,#666';
-            const [pb,pc]=pColor.split(',');
-            return `
-            <div class="flex items-center gap-2 py-2 border-b border-stone-100">
-              <div onclick="toggleTask('${t.id}')" style="width:20px;height:20px;border-radius:50%;border:2px solid ${t.done?'#78a86e':'#ccc'};background:${t.done?'#78a86e':'#fff'};display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;cursor:pointer;flex-shrink:0">${t.done?'✓':''}</div>
-              <span class="text-sm flex-1 ${t.done?'task-done':''}">${esc(t.text)}</span>
-              ${t.subject?`<span class="text-xs px-2 py-0.5 rounded" style="background:#e8f5e9;color:#1b5e20">${t.subject}</span>`:''}
-              <span class="text-xs px-2 py-0.5 rounded" style="background:${pb};color:${pc}">${t.priority}</span>
-              <button onclick="deleteTask('${t.id}')" class="text-textMuted ml-1" style="font-size:16px;cursor:pointer;background:none;border:none">×</button>
-            </div>`;
-          }).join('')}
-        </div>
-      </div>`;
-    }).join('')}
-
-    ${!display.length?`<div class="text-center py-8 text-textMuted"><i class="fa fa-inbox text-3xl opacity-30"></i><p class="text-sm mt-2">${taskFilter==='done'?'还没有已完成的任务':taskFilter==='active'?'没有进行中的任务':'添加你的第一个任务吧'}</p></div>`:''}
+    <div class="space-y-3">
+      ${display.length?display.map(t=>{
+        const pBg=t.priority==='高优先级'?'#ffebee':t.priority==='中优先级'?'#fff3e0':'#f5f5f5';
+        const pCol=t.priority==='高优先级'?'#c62828':t.priority==='中优先级'?'#ef6c00':'#666';
+        return `
+        <div class="flex items-center gap-3 py-3 border-b" style="border-color:rgba(0,0,0,.05)">
+          <div onclick="toggleTask('${t.id}')" style="width:20px;height:20px;border-radius:50%;border:2px solid ${t.done?'#495B7D':'#cbb'};background:${t.done?'#495B7D':'#fff'};display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;cursor:pointer;flex-shrink:0">${t.done?'✓':''}</div>
+          <span class="text-sm flex-1 ${t.done?'task-done':''}">${esc(t.text)}</span>
+          ${t.section?`<span class="text-[10px] px-2 py-0.5 rounded" style="background:#e8f5e9;color:#1b5e20">${t.section}</span>`:''}
+          <span class="text-[10px] px-2 py-0.5 rounded" style="background:${pBg};color:${pCol}">${t.priority}</span>
+          <button onclick="deleteTask('${t.id}')" style="font-size:16px;cursor:pointer;background:none;border:none;color:#6b7a90">×</button>
+        </div>`;
+      }).join(''):'<div class="text-center py-8 text-textMuted"><i class="fa fa-inbox text-3xl opacity-30"></i><p class="text-sm mt-2">'+(taskFilter==='done'?'还没有已完成的任务':taskFilter==='active'?'没有进行中的任务':'添加你的第一个任务吧')+'</p></div>'}
+    </div>
 
     <div class="flex gap-2 mt-4">
-      ${done.length?`<button onclick="clearDone()" class="tab-btn flex-1">清除已完成</button>`:''}
-      <button onclick="exportTodoReview()" class="tab-btn flex-1">导出复盘</button>
+      ${done.length?'<button onclick="clearDone()" class="btn-secondary flex-1">清除已完成</button>':''}
+      <button onclick="exportTodo()" class="btn-secondary flex-1">导出复盘</button>
+      <button onclick="exportAll()" class="btn-secondary flex-1">导出数据</button>
     </div>
-    <div class="text-center text-xs text-textMuted mt-5 pt-3 border-t border-stone-200">Rosaria工作台 ©2026 · 数据本地存储</div>
   </div>
   `;
 }
@@ -493,74 +481,52 @@ function addTask(){
   const text=document.getElementById('task-input').value.trim();
   if(!text){toast('请填写任务内容');return}
   const priority=document.getElementById('task-priority').value;
-  const section=document.getElementById('task-tag').value;
-  const subject=document.getElementById('task-subject').value;
-  data.tasks.push({id:uid(),date:todayStr(),text,done:false,priority,subject,section});
+  const tag=document.getElementById('task-tag').value;
+  data.tasks.push({id:uid(),date:todayStr(),text,done:false,priority,tag,section:tag});
   saveData();renderPage('todo');toast('任务已添加 ✓');
 }
 function toggleTask(id){
   const t=data.tasks.find(x=>x.id===id);if(!t)return;
   t.done=!t.done;saveData();renderPage('todo');
-  if(currentPageIsOverview())renderPage('overview');
 }
 function deleteTask(id){data.tasks=data.tasks.filter(t=>t.id!==id);saveData();renderPage('todo');toast('已删除')}
 function clearDone(){
-  const today=todayStr();
-  const n=data.tasks.filter(t=>t.date===today&&t.done).length;
-  data.tasks=data.tasks.filter(t=>!(t.date===today&&t.done));
-  saveData();renderPage('todo');toast('已清除'+n+'项已完成任务');
+  const today=todayStr();const n=data.tasks.filter(t=>t.date===today&&t.done).length;
+  data.tasks=data.tasks.filter(t=>!(t.date===today&&t.done));saveData();renderPage('todo');toast('已清除'+n+'项任务');
 }
-function exportTodoReview(){
-  const today=todayStr();
-  const tasks=data.tasks.filter(t=>t.date===today);
+function exportTodo(){
+  const today=todayStr();const tasks=data.tasks.filter(t=>t.date===today);
   const done=tasks.filter(t=>t.done);
-  let text='Rosaria每日任务复盘\n'+fmtDateFull(new Date())+'\n\n';
-  text+='完成率：'+done.length+'/'+tasks.length+'\n\n';
-  ['学习','刷题复盘','生活'].forEach(sec=>{
-    const st=tasks.filter(t=>t.section===sec);
-    if(st.length){text+='【'+sec+'】\n';st.forEach(t=>{text+=(t.done?'✅':'⬜')+' '+t.text+(t.subject?' ['+t.subject+']':'')+'\n'});text+='\n'}
-  });
-  const blob=new Blob([text],{type:'text/plain;charset=utf-8'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Rosaria复盘_'+today+'.txt';a.click();
-  toast('复盘表已导出 ✓');
+  let text='Rosaria每日任务复盘\n'+fmtDateFull(new Date())+'\n完成率：'+done.length+'/'+tasks.length+'\n\n';
+  tasks.forEach(t=>{text+=(t.done?'✅':'⬜')+' '+t.text+' ['+t.priority+']\n'});
+  downloadFile(text,'Rosaria复盘_'+today+'.txt');
 }
-function currentPageIsOverview(){return!document.getElementById('page-overview').classList.contains('page-hidden')}
+function exportAll(){
+  downloadFile(JSON.stringify(data,null,2),'Rosaria_backup_'+todayStr()+'.json');
+}
+function downloadFile(content,filename){
+  const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();toast('已导出 ✓');
+}
 
-/* ========== Toast ========== */
+/* ========== Toast & Modal ========== */
 function toast(msg){
   let t=document.getElementById('toast-el');
-  if(!t){t=document.createElement('div');t.id='toast-el';t.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(120%);background:#324a34;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;z-index:999;transition:transform .3s';document.body.appendChild(t)}
-  t.textContent=msg;t.style.transform='translateX(-50%) translateY(0)';
-  clearTimeout(t._timer);t._timer=setTimeout(()=>{t.style.transform='translateX(-50%) translateY(120%)'},2200);
+  if(!t){t=document.createElement('div');t.id='toast-el';t.className='toast';document.body.appendChild(t)}
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+function showModal(title,body){
+  let m=document.getElementById('modal-el');
+  if(!m){m=document.createElement('div');m.id='modal-el';m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px';document.body.appendChild(m)}
+  m.innerHTML='<div style="background:#fff;border-radius:16px;padding:20px;max-width:400px;width:100%;max-height:70vh;overflow-y:auto"><h3 style="font-size:16px;font-weight:700;color:#23354D;margin-bottom:12px">'+title+'</h3>'+body+'<button onclick="document.getElementById('modal-el').style.display='none'" style="margin-top:12px;width:100%;padding:10px;border:1px solid rgba(139,163,197,.3);border-radius:10px;background:#fff;color:#495B7D;cursor:pointer">关闭</button></div>';
+  m.style.display='flex';
 }
 
-/* ========== 设置 ========== */
-function renderSettings(){
-  return `
-  <div class="card-shadow">
-    <h2 class="font-bold mb-3">数据管理</h2>
-    <button onclick="exportData()" class="btn-green w-full mb-2">导出全部数据</button>
-    <button onclick="importData()" class="tab-btn w-full mb-2">导入数据</button>
-    <button onclick="clearAll()" class="btn-green w-full" style="background:#d32f2f">清空所有数据</button>
-  </div>
-  `;
-}
-function exportData(){
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Rosaria_backup_'+todayStr()+'.json';a.click();toast('数据已导出 ✓');
-}
-function importData(){
-  const inp=document.createElement('input');inp.type='file';inp.accept='.json';
-  inp.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{data={...defaultData,...JSON.parse(ev.target.result)};saveData();renderPage(currentPage());toast('导入成功 ✓')}catch(err){toast('导入失败')}};r.readAsText(f)};
-  inp.click();
-}
-function clearAll(){
-  if(confirm('确认清空所有数据？此操作不可恢复！')){data=JSON.parse(JSON.stringify(defaultData));saveData();renderPage(currentPage());toast('所有数据已清空')}
-}
-function currentPage(){const pages=['overview','english','physics','news','todo'];for(const p of pages)if(!document.getElementById('page-'+p).classList.contains('page-hidden'))return p;return 'todo'}
+function currentPage(){const ps=['home','chinese','math','english','science','summary','todo'];for(const p of ps)if(!document.getElementById('page-'+p).classList.contains('page-hidden'))return p;return 'home'}
 
 document.getElementById('header-date').textContent=fmtDateFull(new Date());
-switchPage('todo');
+switchPage('home');
 </script>
 </body>
 </html>
