@@ -426,6 +426,7 @@ const defaultData={
   taskStreak:0,
 };
 let data=loadData();
+let taskFilter='all';
 let settings=loadSettings();
 let currentModule='overview';
 
@@ -477,6 +478,7 @@ function daysBetween(d){
 }
 function esc(s){return String(s||'').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function money(n){return parseFloat(n||0).toFixed(2)}
+function priorityLabel(v){const p={urgent:'紧急',high:'重要',normal:'普通'};return p[v]||'普通'}
 
 /* ============================================
    导航渲染
@@ -668,72 +670,79 @@ function renderTasks(){
   const pending=todayTasks.filter(t=>!t.done);
   const rate=todayTasks.length?Math.round(done.length/todayTasks.length*100):0;
 
-  // 本周统计
   const weekAgo=new Date();weekAgo.setDate(weekAgo.getDate()-7);
   const weekTasks=data.tasks.filter(t=>new Date(t.date)>=weekAgo);
   const weekDone=weekTasks.filter(t=>t.done);
 
-  const subjects=['语文','数学','英语','物理','化学','生物','方法'];
+  let displayTasks=todayTasks;
+  if(taskFilter==='active')displayTasks=pending;
+  if(taskFilter==='done')displayTasks=done;
 
   return `
-  <div class="card">
-    <div class="flex-between mb-8">
-      <div class="card-title"><span class="ico">📊</span> 今日进度</div>
-      <span class="muted">${done.length}/${todayTasks.length} · ${rate}%</span>
+  <div class="grid-4">
+    <div class="stat-card"><div class="stat-ico">📝</div><div class="stat-num">${todayTasks.length}</div><div class="stat-label">今日任务</div></div>
+    <div class="stat-card"><div class="stat-ico">✅</div><div class="stat-num">${done.length}</div><div class="stat-label">已完成</div></div>
+    <div class="stat-card"><div class="stat-ico">⏳</div><div class="stat-num">${pending.length}</div><div class="stat-label">进行中</div></div>
+    <div class="stat-card"><div class="stat-ico">📊</div><div class="stat-num">${rate}%</div><div class="stat-label">完成率</div></div>
+  </div>
+
+  <div class="task-input-card">
+    <div class="task-input-wrap">
+      <input type="text" id="task-input" placeholder="添加新任务..." onkeydown="if(event.key==='Enter')addTask()">
     </div>
+    <div class="task-input-options">
+      <select id="task-priority">
+        <option value="normal">普通</option>
+        <option value="high">重要</option>
+        <option value="urgent">紧急</option>
+      </select>
+      <select id="task-subject">
+        <option value="">无学科</option>
+        ${subjects.map(s=>`<option value="${s}">${s}</option>`).join('')}
+      </select>
+      <button class="btn btn-primary" onclick="addTask()">➕ 添加</button>
+    </div>
+  </div>
+
+  <div class="card" style="padding:14px 18px">
     <div class="progress-bar"><div class="progress-bar-fill" style="width:${rate}%"></div></div>
-    <div class="muted mt-8" style="font-size:12px">本周完成 ${weekDone.length}/${weekTasks.length} 项</div>
+    <div class="muted mt-8" style="font-size:12px">本周完成 ${weekDone.length}/${weekTasks.length} 项 · 坚持就是胜利</div>
   </div>
 
-  <div class="card">
-    <div class="card-title"><span class="ico">➕</span> 添加任务</div>
-    <div class="field-inline">
-      <div class="field" style="flex:2">
-        <label>任务内容</label>
-        <input type="text" id="task-input" placeholder="例如：完成数学第三章习题" onkeydown="if(event.key==='Enter')addTask()">
-      </div>
-      <div class="field">
-        <label>学科标签</label>
-        <select id="task-subject">
-          <option value="">无</option>
-          ${subjects.map(s=>`<option value="${s}">${s}</option>`).join('')}
-        </select>
-      </div>
-      <div class="field">
-        <label>优先级</label>
-        <select id="task-priority">
-          <option value="normal">普通</option>
-          <option value="high">重要</option>
-          <option value="urgent">紧急</option>
-        </select>
-      </div>
-    </div>
-    <button class="btn btn-primary" onclick="addTask()">添加</button>
+  <div class="task-board-header">
+    <div class="task-board-title">📋 任务清单</div>
+    <span class="task-count">${done.length} 完成 / ${todayTasks.length} 总计</span>
   </div>
 
-  <div class="section-title">⏳ 待完成 (${pending.length})</div>
-  ${pending.length?pending.map(t=>`
-    <div class="list-item ${t.priority==='urgent'?'style="border-left:3px solid var(--danger)"':''}">
-      <div class="checkbox" onclick="toggleTask('${t.id}')"></div>
-      <div class="item-text">
-        ${esc(t.text)}
-        ${t.subject?`<span class="tag subject-tag-${t.subject}" style="margin-left:6px">${t.subject}</span>`:''}
-        ${t.priority==='urgent'?'<span style="color:var(--danger);font-size:12px;margin-left:6px">🔥紧急</span>':''}
-        ${t.priority==='high'?'<span style="color:var(--warn);font-size:12px;margin-left:6px">⭐重要</span>':''}
-      </div>
-      <button class="btn-icon" onclick="deleteTask('${t.id}')">🗑</button>
-    </div>
-  `).join(''):'<div class="empty-state"><div class="ico">🎉</div>全部完成！太棒了</div>'}
+  <div class="task-filter-tabs">
+    <div class="task-filter-tab ${taskFilter==='all'?'active':''}" onclick="setTaskFilter('all')">全部</div>
+    <div class="task-filter-tab ${taskFilter==='active'?'active':''}" onclick="setTaskFilter('active')">进行中</div>
+    <div class="task-filter-tab ${taskFilter==='done'?'active':''}" onclick="setTaskFilter('done')">已完成</div>
+    ${done.length?`<button class="btn btn-outline btn-sm" style="margin-left:auto" onclick="clearDone()">清除已完成</button>`:''}
+  </div>
 
-  <div class="section-title">✅ 已完成 (${done.length})</div>
-  ${done.length?done.map(t=>`
-    <div class="list-item done">
-      <div class="checkbox checked" onclick="toggleTask('${t.id}')">✓</div>
-      <div class="item-text">${esc(t.text)} ${t.subject?`<span class="tag subject-tag-${t.subject}">${t.subject}</span>`:''}</div>
-      <button class="btn-icon" onclick="deleteTask('${t.id}')">🗑</button>
+  ${displayTasks.length?displayTasks.map(t=>`
+    <div class="task-card ${t.done?'done':''}">
+      <div class="task-check ${t.done?'checked':''}" onclick="toggleTask('${t.id}')">${t.done?'✓':''}</div>
+      <div class="task-body">
+        <div class="task-title">${esc(t.text)}</div>
+        <div class="task-meta">
+          <span class="task-tag task-tag-priority-${priorityLabel(t.priority||'normal')}">${priorityLabel(t.priority||'normal')}</span>
+          ${t.subject?`<span class="task-tag task-tag-subject">${t.subject}</span>`:''}
+        </div>
+      </div>
+      <button class="task-delete" onclick="deleteTask('${t.id}')" title="删除">×</button>
     </div>
-  `).join(''):'<div class="muted">还没有完成的任务</div>'}
+  `).join(''):'<div class="empty-state"><div class="ico">📝</div>'+(taskFilter==='done'?'还没有已完成的任务':(taskFilter==='active'?'没有进行中的任务':'添加你的第一个任务吧'))+'</div>'}
   `;
+}
+function setTaskFilter(f){taskFilter=f;renderContent()}
+function clearDone(){
+  const today=todayStr();
+  const before=data.tasks.filter(t=>t.date===today&&t.done).length;
+  data.tasks=data.tasks.filter(t=>!(t.date===today&&t.done));
+  saveData();renderContent();
+  toast(`已清除 ${before} 项已完成任务`);
 }
 function addTask(){
   const text=document.getElementById('task-input').value.trim();
